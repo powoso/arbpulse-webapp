@@ -1,72 +1,81 @@
-# ArbPulse Web App
+# ArbPulse Command Deck
 
-ArbPulse is a polished, responsive, no-build frontend dashboard for prediction market arbitrage monitoring.
+ArbPulse Command Deck is a no-build frontend for visualizing prediction-market scanner output with a high-clarity trading workflow:
 
-## Features
+- Live market surface with top-of-book and pressure bars
+- EV-ranked signal queue with direction, momentum, and imbalance
+- Risk controls for capital/exposure/edge filtering
+- Pipeline-state module for ingestion and dispatch lag
+- Backtest snapshot cards with animated diagnostics
+- Responsive UX for desktop and mobile
 
-- Realtime-feel market grid with simulated top-of-book updates
-- Arbitrage radar (`YES + NO` edge ranking in bps)
-- Risk controls for allocation constraints
-- Backtest snapshot animation and KPI cards
-- Mobile and desktop responsive layout
+## Requirements
+
+- macOS 12+ (or newer)
+- Python 3 (for local static server)
 
 ## Install and Run on macOS
 
 1. Open Terminal.
-2. Move into the project:
+2. Go to the web app folder:
    ```bash
    cd /Volumes/ExternalSSD/Codex/webapp
    ```
-3. Start a local web server (Python 3 is preinstalled on most macOS setups):
+3. Start local server:
    ```bash
    python3 -m http.server 5173
    ```
-4. Open your browser:
+4. Open:
    [http://localhost:5173](http://localhost:5173)
 
-No extra dependencies are required.
+Stop server with `Ctrl+C`.
 
-## Optional: Quick Launch Script (macOS)
-
-From `/Volumes/ExternalSSD/Codex/webapp`:
+## Quick Start Script (macOS)
 
 ```bash
+cd /Volumes/ExternalSSD/Codex/webapp
 chmod +x ./run-macos.sh
 ./run-macos.sh
 ```
 
-## Upload to GitHub
+## Project Files
 
-From the repository root (`/Volumes/ExternalSSD/Codex`):
+- `index.html` - app layout and sections
+- `styles.css` - visual system and responsive styling
+- `app.js` - live simulation, signal ranking, and interactions
+- `run-macos.sh` - local launcher
 
-1. Initialize git (if needed):
-   ```bash
-   git init
-   ```
-2. Add files and commit:
-   ```bash
-   git add .
-   git commit -m "Add ArbPulse web app with polished UI/UX"
-   ```
-3. Create a new GitHub repo named `arbpulse-webapp` using GitHub CLI:
-   ```bash
-   gh repo create arbpulse-webapp --public --source=. --remote=origin --push
-   ```
+## Push to GitHub
 
-If `gh` is not authenticated, run:
+If your remote is already configured:
 
 ```bash
-gh auth login
+cd /Volumes/ExternalSSD/Codex/webapp
+git add .
+git commit -m "Redesign ArbPulse Command Deck UI and UX"
+git push origin main
 ```
 
-Then rerun the create/push command.
+If you need to set a remote first:
 
-## Alternative GitHub Push (without GitHub CLI)
+```bash
+cd /Volumes/ExternalSSD/Codex/webapp
+git remote add origin https://github.com/<your-username>/arbpulse-webapp.git
+git branch -M main
+git add .
+git commit -m "Initial ArbPulse Command Deck"
+git push -u origin main
+```
 
-1. Create an empty repository on GitHub (web UI).
-2. Add remote and push:
-   ```bash
-   git remote add origin https://github.com/<your-username>/arbpulse-webapp.git
-   git branch -M main
-   git push -u origin main
-   ```
+## Troubleshooting
+
+- `python3: command not found`
+  Install Command Line Tools:
+  ```bash
+  xcode-select --install
+  ```
+- Port 5173 in use
+  Start on another port:
+  ```bash
+  python3 -m http.server 5180
+  ```

@@ -3,141 +3,212 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArbPulse | Prediction Market Dashboard</title>
+    <title>ArbPulse Command Deck</title>
     <meta
       name="description"
-      content="ArbPulse is a live arbitrage dashboard for prediction market monitoring and execution."
+      content="ArbPulse Command Deck visualizes real-time prediction market scanner signals, risk posture, and execution queue."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="bg-layer"></div>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark">AP</span>
+        <div class="brand-mark">AP</div>
         <div>
           <p class="brand-title">ArbPulse</p>
-          <p class="brand-subtitle">Realtime Prediction Edge</p>
+          <p class="brand-subtitle">Prediction Market Command Deck</p>
         </div>
       </div>
-      <button id="refreshBtn" class="btn btn-ghost" type="button">Refresh Signals</button>
+      <div class="status-wrap">
+        <span id="scannerStatus" class="status-chip">Scanner Live</span>
+        <button id="refreshBtn" class="btn btn-soft" type="button">Refresh</button>
+      </div>
     </header>
 
-    <main class="app">
+    <main class="shell">
       <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Autonomous Scan Mode</p>
-          <h1>Trade cleaner edges with a calm, focused workflow.</h1>
+        <article class="hero-copy card">
+          <p class="eyebrow">Realtime EV Prioritization</p>
+          <h1>See cross-venue dislocations before they decay.</h1>
           <p>
-            Live pricing, fee-aware arbitrage checks, risk sizing, and backtest rollups in one
-            fast interface.
+            A live control surface for normalized ticks, momentum, liquidity imbalance, and
+            callback-ready trade candidates.
           </p>
           <div class="hero-actions">
-            <button id="scanBtn" class="btn btn-solid" type="button">Run Deep Scan</button>
-            <button id="backtestBtn" class="btn btn-outline" type="button">Start Backtest</button>
+            <button id="scanBtn" class="btn btn-primary" type="button">Pulse Scan</button>
+            <button id="backtestBtn" class="btn btn-outline" type="button">Run Backtest</button>
           </div>
-        </div>
-        <div class="hero-stats">
-          <article class="stat-card">
-            <p>Opportunities (24h)</p>
-            <h2 id="opportunitiesCount">0</h2>
-            <span class="stat-good" id="opportunitiesTrend">+0.0%</span>
-          </article>
-          <article class="stat-card">
-            <p>Net Locked Profit</p>
-            <h2 id="lockedProfit">$0.00</h2>
-            <span class="stat-good" id="profitTrend">+0.00%</span>
-          </article>
-          <article class="stat-card">
-            <p>Average Slippage</p>
-            <h2 id="slippageBps">0.0 bps</h2>
-            <span class="stat-warn" id="slippageTrend">+0.0 bps</span>
-          </article>
-        </div>
+          <div class="hero-kpis">
+            <div>
+              <small>Best EV</small>
+              <strong id="bestEvValue">$0.00</strong>
+            </div>
+            <div>
+              <small>Best Market</small>
+              <strong id="bestMarket">n/a</strong>
+            </div>
+            <div>
+              <small>Trades Staged</small>
+              <strong id="stagedTrades">0</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-metrics card">
+          <h2>Scanner Pulse</h2>
+          <div class="metric-grid">
+            <div class="metric-cell">
+              <p>Signals 24h</p>
+              <h3 id="opportunitiesCount">0</h3>
+              <span id="opportunitiesTrend">+0.0%</span>
+            </div>
+            <div class="metric-cell">
+              <p>Locked Profit</p>
+              <h3 id="lockedProfit">$0.00</h3>
+              <span id="profitTrend">+0.00%</span>
+            </div>
+            <div class="metric-cell">
+              <p>Avg Slippage</p>
+              <h3 id="slippageBps">0.0 bps</h3>
+              <span id="slippageTrend">+0.0 bps</span>
+            </div>
+            <div class="metric-cell">
+              <p>Queue Latency</p>
+              <h3 id="queueLatency">0 ms</h3>
+              <span id="latencyTrend">stable</span>
+            </div>
+          </div>
+        </article>
       </section>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h3>Live Market Grid</h3>
-          <p>Top-of-book updates from active binary contracts.</p>
+      <section class="market-pane card">
+        <div class="section-head">
+          <h2>Live Market Surface</h2>
+          <p>Normalized top-of-book and edge pressure across active contracts.</p>
         </div>
         <div id="marketGrid" class="market-grid"></div>
       </section>
 
-      <section class="stacked">
-        <section class="panel">
-          <div class="panel-head">
-            <h3>Arbitrage Radar</h3>
-            <p>Fee-adjusted opportunities ranked by edge.</p>
+      <section class="signal-layout">
+        <article class="signal-table-wrap card">
+          <div class="section-head">
+            <h2>Signal Queue</h2>
+            <p>Top ranked by expected value and filtered by risk settings.</p>
           </div>
-          <div id="radarList" class="radar-list"></div>
-        </section>
+          <div class="table-shell">
+            <table class="signal-table">
+              <thead>
+                <tr>
+                  <th>Market</th>
+                  <th>Direction</th>
+                  <th>Edge</th>
+                  <th>Momentum</th>
+                  <th>Imbalance</th>
+                  <th>Contracts</th>
+                  <th>EV</th>
+                </tr>
+              </thead>
+              <tbody id="signalRows"></tbody>
+            </table>
+          </div>
+        </article>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h3>Risk + Allocation</h3>
-            <p>Position sizing against exposure constraints.</p>
+        <article class="risk-panel card">
+          <div class="section-head">
+            <h2>Risk + Execution</h2>
+            <p>Control budgets and inspect allocation pressure.</p>
           </div>
           <form id="riskForm" class="risk-form">
             <label>
               Max Capital Per Trade
-              <input id="maxCapitalInput" type="number" min="50" step="50" value="500" />
+              <input id="maxCapitalInput" type="number" min="50" step="50" value="600" />
             </label>
             <label>
               Max Total Exposure
-              <input id="maxExposureInput" type="number" min="500" step="100" value="5000" />
+              <input id="maxExposureInput" type="number" min="500" step="100" value="7000" />
             </label>
             <label>
               Min Net Edge (bps)
-              <input id="minEdgeInput" type="number" min="1" step="1" value="20" />
+              <input id="minEdgeInput" type="number" min="1" step="1" value="18" />
             </label>
-            <button class="btn btn-solid" type="submit">Apply Constraints</button>
+            <button class="btn btn-primary" type="submit">Apply Limits</button>
           </form>
-          <div class="allocation-box">
-            <p id="allocationLabel">No active recommendation yet.</p>
-            <div class="allocation-bar">
+          <div class="allocation">
+            <p id="allocationLabel">No active recommendation.</p>
+            <div class="allocation-track">
               <span id="allocationFill"></span>
             </div>
           </div>
-        </section>
+          <div class="mini-metrics">
+            <div>
+              <small>Active Venues</small>
+              <strong id="activeVenues">0</strong>
+            </div>
+            <div>
+              <small>Markets Tracked</small>
+              <strong id="marketsTracked">0</strong>
+            </div>
+            <div>
+              <small>Hit Rate</small>
+              <strong id="btHitRate">0%</strong>
+            </div>
+            <div>
+              <small>Sharpe</small>
+              <strong id="btSharpe">0.00</strong>
+            </div>
+          </div>
+        </article>
       </section>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h3>Backtest Snapshot</h3>
-          <p>Fast simulation over the loaded historical feed.</p>
-        </div>
-        <div class="backtest-grid">
-          <article class="backtest-card">
-            <p>Trades Executed</p>
-            <h4 id="btTrades">0</h4>
-          </article>
-          <article class="backtest-card">
-            <p>Hit Rate</p>
-            <h4 id="btHitRate">0%</h4>
-          </article>
-          <article class="backtest-card">
-            <p>Sharpe (proxy)</p>
-            <h4 id="btSharpe">0.00</h4>
-          </article>
-          <article class="backtest-card">
-            <p>Max Drawdown</p>
-            <h4 id="btDrawdown">0.00%</h4>
-          </article>
-        </div>
+      <section class="lower-grid">
+        <article class="timeline card">
+          <div class="section-head">
+            <h2>Pipeline State</h2>
+            <p>Realtime ingestion and dispatch checkpoints.</p>
+          </div>
+          <div id="pipelineList" class="pipeline-list"></div>
+        </article>
+        <article class="backtest card">
+          <div class="section-head">
+            <h2>Backtest Snapshot</h2>
+            <p>Instant strategy diagnostics from rolling simulation.</p>
+          </div>
+          <div class="backtest-grid">
+            <div>
+              <small>Trades</small>
+              <strong id="btTrades">0</strong>
+            </div>
+            <div>
+              <small>Max Drawdown</small>
+              <strong id="btDrawdown">0.00%</strong>
+            </div>
+            <div>
+              <small>Momentum Bias</small>
+              <strong id="momentumBias">Flat</strong>
+            </div>
+            <div>
+              <small>EV Confidence</small>
+              <strong id="confidenceBand">Low</strong>
+            </div>
+          </div>
+          <p id="backtestSummary" class="backtest-summary">
+            Start a run to generate updated diagnostics.
+          </p>
+        </article>
       </section>
     </main>
 
     <footer class="footer">
-      <p>ArbPulse UI Demo · Built for fast decision loops on desktop and mobile.</p>
+      <p>ArbPulse · Designed for fast desktop and mobile decision loops.</p>
     </footer>
-
     <script type="module" src="./app.js"></script>
   </body>
 </html>
